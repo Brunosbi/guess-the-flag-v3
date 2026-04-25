@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Guess the Flag</title>
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  background: #111;
+  color: white;
+}
+
+img {
+  width: 200px;
+  margin: 20px;
+}
+
+button {
+  display: block;
+  margin: 10px auto;
+  padding: 10px;
+  width: 200px;
+  font-size: 16px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Guess the Flag</h1>
+<h2 id="score">Score: 0</h2>
+
+<img id="flag" src="">
+
+<div id="answers"></div>
+
+<script>
+const countries = [
+  {name: "France", flag: "https://flagcdn.com/w320/fr.png"},
+  {name: "Italy", flag: "https://flagcdn.com/w320/it.png"},
+  {name: "Japan", flag: "https://flagcdn.com/w320/jp.png"},
+  {name: "Brazil", flag: "https://flagcdn.com/w320/br.png"},
+  {name: "Canada", flag: "https://flagcdn.com/w320/ca.png"},
+  {name: "Germany", flag: "https://flagcdn.com/w320/de.png"}
+];
+
+let score = 0;
+let correct;
+
+function newQuestion() {
+  const random = countries[Math.floor(Math.random()*countries.length)];
+  correct = random.name;
+
+  document.getElementById("flag").src = random.flag;
+
+  let options = [...countries]
+    .sort(() => 0.5 - Math.random())
+    .slice(0,4);
+
+  if(!options.find(o => o.name === correct)){
+    options[0] = random;
+  }
+
+  const answers = document.getElementById("answers");
+  answers.innerHTML = "";
+
+  options.forEach(option => {
+    const btn = document.createElement("button");
+    btn.textContent = option.name;
+
+    btn.onclick = () => {
+      if(option.name === correct){
+        score++;
+        alert("Correct!");
+      } else {
+        alert("Wrong! It was " + correct);
+      }
+
+      document.getElementById("score").textContent = "Score: " + score;
+      newQuestion();
+    };
+
+    answers.appendChild(btn);
+  });
+}
+
+newQuestion();
+</script>
+
+</body>
+</html>
